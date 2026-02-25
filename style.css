@@ -1,0 +1,248 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f4f6fb, #eef1ff);
+  color: #2d2f36;
+  min-height: 100vh;
+}
+
+/* MAIN */
+.app {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem 1.5rem;
+}
+
+/* TITLE */
+h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 1.8rem;
+  color: #2b2f38;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(90deg, #5b6cff, #8b5cf6);
+  margin: 0.6rem auto 0;
+  border-radius: 10px;
+}
+
+/* ADD TASK */
+.add-task {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.add-task input {
+  width: 300px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #d1d5e0;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.add-task input:focus {
+  border-color: #5b6cff;
+  box-shadow: 0 0 0 4px rgba(91, 108, 255, 0.15);
+}
+
+.add-task button {
+  padding: 0.75rem 1.4rem;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #5b6cff, #7c3aed);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.add-task button:hover {
+  box-shadow: 0 8px 18px rgba(91, 108, 255, 0.35);
+}
+
+.add-task button:active {
+  transform: scale(0.95);
+}
+
+/* BOARD */
+.board {
+  display: flex;
+  gap: 1.6rem;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+/* COLUMNS */
+.column {
+  background: #ffffff;
+  border-radius: 18px;
+  width: 300px;
+  min-width: 260px;
+  padding: 1.1rem;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: background 0.2s ease, border 0.2s ease;
+}
+
+.column h2 {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid #f1f3ff;
+}
+
+/* COLUMN STATUS */
+.column[data-status="todo"] h2 {
+  color: #5b6cff;
+}
+
+.column[data-status="in-progress"] h2 {
+  color: #f59e0b;
+}
+
+.column[data-status="done"] h2 {
+  color: #10b981;
+}
+
+/* DRAG OVER */
+.column.drag-over {
+  background: #f3f5ff;
+  border: 2px dashed #5b6cff;
+}
+
+/* TASK LIST */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 90px;
+}
+
+/* EMPTY STATE */
+.empty {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #9aa0b3;
+  padding: 1.4rem 0;
+}
+
+/* TASK */
+.task {
+  background: #f9fafc;
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  cursor: grab;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.task:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+.task.dragging {
+  opacity: 0.45;
+  transform: scale(0.97);
+}
+
+/* TASK HEADER */
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.task-title {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* DELETE BUTTON */
+.task-delete {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0.25rem 0.45rem;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.task-delete:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* SCROLLBAR */
+.board::-webkit-scrollbar {
+  height: 8px;
+}
+
+.board::-webkit-scrollbar-thumb {
+  background: #d0d4e4;
+  border-radius: 10px;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .add-task {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .add-task input,
+  .add-task button {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .column {
+    width: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 1.2rem 1rem;
+  }
+
+  .board{
+    display: block;
+  }
+
+  .column {
+    min-width: 240px;
+    margin-bottom: 40px;
+    margin-left: 35px;
+  }
+}

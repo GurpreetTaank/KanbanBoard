@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Kanban Board</h1>
+
+      <div class="add-task">
+        <input id="taskInput" type="text" placeholder="Enter task title..." />
+        <button id="createTaskBtn">Add</button>
+      </div>
+
+      <div class="board">
+        <div class="column" data-status="todo">
+          <h2>To-Do</h2>
+          <div class="task-list"></div>
+        </div>
+
+        <div class="column" data-status="in-progress">
+          <h2>In Progress</h2>
+          <div class="task-list"></div>
+        </div>
+
+        <div class="column" data-status="done">
+          <h2>Done</h2>
+          <div class="task-list"></div>
+        </div>
+      </div>
+
+
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
